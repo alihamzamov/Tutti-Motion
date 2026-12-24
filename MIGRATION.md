@@ -2,7 +2,7 @@
 
 Moving the Tutti Motion wedding films site from ChatGPT Sites
 (`tutti-motion-films.evenpumpkin11.chatgpt.site`) to a standalone project for Vercel.
-This is a migration, not a redesign. Checked on December 23, 2026.
+This is a migration, not a redesign. Checked on December 23 and 24, 2026.
 
 ## What the original is
 
@@ -95,19 +95,21 @@ script in Chrome.
 - [x] No console errors, no broken links, no missing files
 - [x] No requests to ChatGPT Sites, and none to any other outside server until a visitor opens the film
 - [x] ZIP unpacks and builds on its own
-- [x] Live at <https://tutti-motion-website.vercel.app> since December 23, 2026. Every file matches the
-      tested build, and the layout, links, menu, film, video, form, link-preview tags and unknown
-      addresses were checked again there
+- [x] First published at <https://tutti-motion-website.vercel.app> on December 23, 2026. Every file
+      matched the tested build, and the layout, links, menu, film, video, form, link-preview tags and
+      unknown addresses were checked again there
+- [x] Published again the same day from a new Vercel project that builds from GitHub, at the same
+      address. The text, media files, mobile menu, film dialog and unknown addresses were checked again
+- [x] Live at <https://tuttimotion.com> since December 24, 2026. The security certificate, the forward
+      from `www`, the media files, link-preview tags and unknown addresses were checked there, and the
+      domain's email records are the same as before
 - [x] WebKit, the engine in Safari: layout and colours match at three widths, the videos play, and the
       form prepares the same email
 
 ## Not tested
 
-- `tuttimotion.com` as the site's address. Vercel already answers for it with this site, but the
-  domain still points to Squarespace until its records are changed (see the README). YouTube does say
-  it will play the film there.
-- Publishing by dragging the folder onto the Vercel project. The live version was published from the
-  command line.
+- The film playing at `tuttimotion.com`. YouTube says it will play there, but it hasn't been watched at
+  that address.
 - Firefox.
 - Real phones and tablets. Their layouts were checked at phone and tablet screen widths on a Mac.
 - Sending the message from an email app. The prepared message was checked, but not sent.
@@ -149,10 +151,11 @@ None of these changes how the page looks.
 ## Services and credentials
 
 - A Vercel account on the Pro plan. Vercel's terms limit the free plan to non-commercial use.
-- Access to the DNS settings for `tuttimotion.com`, when you move the domain. They are at Squarespace,
+- A GitHub account, `alihamzamov`, which holds the code. Vercel publishes from it.
+- Access to the DNS settings for `tuttimotion.com`, if they ever need changing. They are at Squarespace,
   in the account that was made when the domain was bought through Google Workspace.
 - YouTube hosts the film. The site needs no account or key for it.
-- No API keys, passwords or environment variables.
+- The site itself needs no API keys, passwords or environment variables.
 
 ## Carried over unchanged
 
