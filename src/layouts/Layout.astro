@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import filmStill from '../assets/curtis-dana.jpg';
+import logo from '../assets/logo.png';
+
+const title = 'Tutti Motion — Wedding Films';
+const description =
+  'Tutti Motion is an independent wedding film company in Lexington, Kentucky. Cinematic films that preserve the moments, emotions, and people that make your wedding day yours.';
+
+// Link previews need full addresses, so they only appear when the site's address is known.
+const site = Astro.site;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <meta name="theme-color" content="#faf5e9">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href={logo.src}>
+    {site && (
+      <>
+        <link rel="canonical" href={site.href}>
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Tutti Motion">
+        <meta property="og:url" content={site.href}>
+        <meta property="og:title" content={title}>
+        <meta property="og:description" content={description}>
+        <meta property="og:image" content={new URL(filmStill.src, site).href}>
+        <meta property="og:image:width" content={String(filmStill.width)}>
+        <meta property="og:image:height" content={String(filmStill.height)}>
+        <meta property="og:image:alt" content="Curtis and Dana on their wedding day">
+        <meta name="twitter:card" content="summary_large_image">
+      </>
+    )}
+  </head>
+  <body id="top">
+    <slot />
+  </body>
+</html>

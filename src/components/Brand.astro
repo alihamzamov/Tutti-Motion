@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+---
+
+<a class="brand" href="#top" aria-label="Tutti Motion home">
+  <span class="logo-mark">
+    {/* Shown at 46px. This size stays sharp on dense phone screens, even zoomed in. */}
+    <Image src={logo} alt="Tutti Motion red stamp logo" width={276} height={276} quality={90} loading="eager" />
+  </span>
+  <span class="brand-name">TUTTI MOTION<span>Wedding films</span></span>
+</a>

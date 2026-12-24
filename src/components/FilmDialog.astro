@@ -1,0 +1,64 @@
+---
+import filmStill from '../assets/curtis-dana.jpg';
+
+// The film's YouTube ID: the part after "v=" in its address.
+const youtubeId = 'my29klfKBq8';
+---
+
+<dialog id="film-dialog" aria-labelledby="film-dialog-title">
+  <div class="film-dialog-inner">
+    <div class="dialog-header">
+      <div>
+        <h2 id="film-dialog-title">Curtis &amp; Dana</h2>
+        <p>May 16, 2026 · Wedding film</p>
+      </div>
+      <button class="dialog-close" id="close-film" type="button" aria-label="Close wedding film">×</button>
+    </div>
+    {/* The still shows until the player has loaded over it. */}
+    <div
+      class="dialog-video native-player"
+      id="film-player"
+      data-youtube-id={youtubeId}
+      style={`background-image:url(${filmStill.src})`}
+    ></div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('film-dialog') as HTMLDialogElement;
+  const player = document.getElementById('film-player');
+  const closeButton = document.getElementById('close-film');
+  let opener = null;
+
+  // The player is added when the dialog opens, so visitors who don't watch never contact YouTube.
+  function loadFilm() {
+    const frame = document.createElement('iframe');
+    frame.title = 'Curtis and Dana wedding film';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer.
+    frame.src = `https://www.youtube-nocookie.com/embed/${player.dataset.youtubeId}?autoplay=1&playsinline=1&rel=0`;
+    player.replaceChildren(frame);
+  }
+
+  document.querySelectorAll('.play-film').forEach((button) =>
+    button.addEventListener('click', () => {
+      opener = button;
+      loadFilm();
+      dialog.showModal();
+      closeButton.focus();
+    }),
+  );
+
+  closeButton.addEventListener('click', () => dialog.close());
+
+  // A click on the dialog element itself is a click on the backdrop around its contents.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener('close', () => {
+    player.replaceChildren(); // Removing the player stops the film.
+    opener?.focus();
+  });
+</script>

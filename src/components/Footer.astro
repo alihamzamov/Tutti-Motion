@@ -1,0 +1,13 @@
+---
+import Brand from './Brand.astro';
+---
+
+<footer class="footer">
+  <Brand />
+  <p>© <span id="year"></span> Tutti Motion, LLC<br>Lexington, Kentucky</p>
+  <a href="mailto:info@tuttimotion.com">Contact us</a>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+</script>

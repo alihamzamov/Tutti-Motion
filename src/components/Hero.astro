@@ -1,0 +1,49 @@
+---
+import filmStill from '../assets/curtis-dana.jpg';
+---
+
+<section id="film" class="hero scrapbook" aria-labelledby="hero-title">
+  <div class="page-width hero-layout">
+    <div class="hero-inner">
+      <p class="eyebrow">WEDDING FILMS · LEXINGTON, KENTUCKY</p>
+      <h1 id="hero-title">Exactly<br><em>as it felt.</em></h1>
+      <p class="hero-description">Let’s create a time capsule that’s true to you.</p>
+      <div class="actions">
+        <a class="button primary" href="#contact">Request a consultation</a>
+      </div>
+    </div>
+    <div class="scrapbook-collage cover-film" aria-label="Featured wedding film">
+      <div class="collage-paper" aria-hidden="true"></div>
+      <div class="album-paper" aria-hidden="true"></div>
+      <figure class="featured-scrap">
+        <button type="button" class="film-link play-film" aria-label="Watch Curtis and Dana's wedding film">
+          <img
+            src={filmStill.src}
+            width={filmStill.width}
+            height={filmStill.height}
+            alt="Curtis and Dana on their wedding day"
+            id="film-thumbnail"
+            fetchpriority="high"
+          >
+          <span class="film-watch">
+            <span>Featured wedding film</span>
+            <small>Watch the film</small>
+          </span>
+        </button>
+        <figcaption>
+          <span>Curtis &amp; Dana</span>
+          <small>May 16, 2026</small>
+        </figcaption>
+      </figure>
+      <p class="cover-film-credit">Filmed by Raymond You</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // If the still fails to load, show the plain dark card instead of a broken image.
+  const thumbnail = document.getElementById('film-thumbnail') as HTMLImageElement;
+  const hideThumbnail = () => { thumbnail.style.display = 'none'; };
+  thumbnail.addEventListener('error', hideThumbnail);
+  if (thumbnail.complete && thumbnail.naturalWidth === 0) hideThumbnail();
+</script>

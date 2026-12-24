@@ -1,0 +1,44 @@
+---
+// This form sends nothing itself. It opens the visitor's own email app with the message filled in.
+---
+
+<form id="inquiry" class="contact-form">
+  <div class="fields">
+    <label>Your name<input name="name" required placeholder="First and last name" autocomplete="name"></label>
+    <label>Email address<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+  </div>
+  <div class="fields">
+    <label><span class="field-label">Wedding date <small>(if known)</small></span><input name="date" type="date"></label>
+    <label>Wedding location<input name="location" placeholder="Venue or city"></label>
+  </div>
+  <label><span class="field-label">When would you like to meet? <small>(optional)</small></span><input name="availability" placeholder="Days or times that work for you"></label>
+  <label>Tell us about your wedding<textarea name="message" rows="4" placeholder="Your love story, wedding plans, film ideas, and anything you'd like us to know…" required></textarea></label>
+  <button type="submit" class="button primary submit">Request a consultation</button>
+  <p class="form-note" id="form-status" aria-live="polite">This prepares an email to arrange your consultation. Nothing is sent automatically.</p>
+</form>
+
+<script>
+  const form = document.getElementById('inquiry') as HTMLFormElement;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = Object.fromEntries(new FormData(form));
+
+    const subject = 'Tutti Motion wedding consultation request';
+    const body = [
+      'Hello Tutti Motion,',
+      '',
+      fields.message,
+      '',
+      `Name: ${fields.name}`,
+      `Email: ${fields.email}`,
+      `Wedding date: ${fields.date || 'To be decided'}`,
+      `Wedding location: ${fields.location || 'To be decided'}`,
+      `Availability for a consultation: ${fields.availability || 'Flexible'}`,
+    ].join('\n');
+
+    document.getElementById('form-status').textContent =
+      'Your consultation request is ready. If your email app did not open, contact info@tuttimotion.com directly.';
+    window.location.href = `mailto:info@tuttimotion.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

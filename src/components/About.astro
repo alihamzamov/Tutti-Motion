@@ -1,0 +1,44 @@
+---
+import orchestraPoster from '../assets/orchestra-poster.jpg';
+import orchestraVideo from '../assets/raymond-orchestra.mp4';
+import portrait from '../assets/raymond-violin.webp';
+---
+
+<section id="about" class="about section-pad">
+  <div class="page-width">
+    <div class="founder-layout">
+      <div class="about-portrait">
+        <figure class="portrait-print">
+          <img src={portrait.src} width={portrait.width} height={portrait.height} alt="Raymond You holding his violin">
+          <figcaption>Raymond You · Violinist &amp; filmmaker</figcaption>
+        </figure>
+      </div>
+      <div class="about-content">
+        <p class="eyebrow">ABOUT THE FOUNDER</p>
+        <h2>Meet <em>Raymond.</em></h2>
+        <p>I’m Raymond You, the founder of Tutti Motion. Based in Lexington, Kentucky, I’ve been creating videos for about a decade, but music has always been an important part of my life.</p>
+        <p>I studied violin performance at the University of Kentucky and performed with the UK Symphony Orchestra and at Brevard Music Center, where I had the opportunity to collaborate with internationally recognized musicians.</p>
+        <p>I also founded You Violin Studio, where I’ve taught students of different ages and experience levels for many years. Performing and teaching music has shaped how I approach rhythm, expression, and emotion — a perspective I bring to every film I create.</p>
+        <p><em>Tutti</em> means everyone together in music. That’s the spirit behind the name and the films we create.</p>
+        <div class="team">
+          <div><strong>Raymond You</strong><span>Founder</span></div>
+          <div><strong>Ali Hamza</strong><span>Co-founder · Assistant Director</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="orchestra-feature">
+      <figure class="orchestra-video-card">
+        <video id="orchestra-video" controls playsinline preload="metadata" poster={orchestraPoster.src} aria-label="Raymond You performing in an orchestra">
+          <source src={orchestraVideo} type="video/mp4">
+          Your browser does not support this video.
+        </video>
+        <figcaption>Raymond You · Orchestra performance</figcaption>
+      </figure>
+      <div class="orchestra-intro">
+        <p class="eyebrow">A LIFE IN MUSIC</p>
+        <h3>From the <em>orchestra.</em></h3>
+        <p>A glimpse into my experience as a violinist — the same love of expression and storytelling that I bring to every wedding film.</p>
+      </div>
+    </div>
+  </div>
+</section>
