@@ -1,45 +1,61 @@
 ---
-// This form sends nothing itself. It opens the visitor's own email app with the message filled in.
+// The form sends each request to api/consultation.js, which emails it to info@tuttimotion.com.
 ---
 
-<form id="inquiry" class="contact-form">
+<form id="inquiry" class="contact-form" action="/api/consultation" method="post">
   <div class="fields">
-    <label>Your name<input name="name" required placeholder="First and last name" autocomplete="name"></label>
-    <label>Email address<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+    <label>Your name<input name="name" required maxlength="200" placeholder="First and last name" autocomplete="name"></label>
+    <label>Email address<input name="email" type="email" required maxlength="250" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="An address like you@example.com" placeholder="you@example.com" autocomplete="email"></label>
   </div>
   <div class="fields">
     <label><span class="field-label">Wedding date <small>(if known)</small></span><input name="date" type="date"></label>
-    <label>Wedding location<input name="location" placeholder="Venue or city"></label>
+    <label>Wedding location<input name="location" maxlength="300" placeholder="Venue or city"></label>
   </div>
-  <label><span class="field-label">When would you like to meet? <small>(optional)</small></span><input name="availability" placeholder="Days or times that work for you"></label>
-  <label>Tell us about your wedding<textarea name="message" rows="4" placeholder="Your love story, wedding plans, film ideas, and anything you'd like us to know…" required></textarea></label>
+  <label><span class="field-label">When would you like to meet? <small>(optional)</small></span><input name="availability" maxlength="500" placeholder="Days or times that work for you"></label>
+  <label>Tell us about your wedding<textarea name="message" rows="4" maxlength="10000" placeholder="Your love story, wedding plans, film ideas, and anything you'd like us to know…" required></textarea></label>
+  {/* Visitors never see this field. Automated spam tends to fill it in, and is then refused. */}
+  <input class="form-trap" name="leave_blank" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button type="submit" class="button primary submit">Request a consultation</button>
-  <p class="form-note" id="form-status" aria-live="polite">This prepares an email to arrange your consultation. Nothing is sent automatically.</p>
+  <p class="form-note" id="form-status" aria-live="polite">Your request goes straight to info@tuttimotion.com.</p>
 </form>
+
+<dialog id="sent-dialog" aria-labelledby="sent-title" closedby="any">
+  <p class="eyebrow">REQUEST SENT</p>
+  <h2 id="sent-title">Thank <em>you.</em></h2>
+  <p>Your consultation request is on its way to us. We’ll reply to <strong id="sent-to"></strong>.</p>
+  <form method="dialog"><button class="button primary">Close</button></form>
+</dialog>
 
 <script>
   const form = document.getElementById('inquiry') as HTMLFormElement;
+  const button = form.querySelector('.submit')!;
   const status = document.getElementById('form-status')!;
+  const sentDialog = document.getElementById('sent-dialog') as HTMLDialogElement;
+  const buttonLabel = button.textContent;
+  let sending = false;
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const fields = Object.fromEntries(new FormData(form));
+    if (sending) return;
+    sending = true;
+    button.textContent = 'Sending…';
 
-    const subject = 'Tutti Motion wedding consultation request';
-    const body = [
-      'Hello Tutti Motion,',
-      '',
-      fields.message,
-      '',
-      `Name: ${fields.name}`,
-      `Email: ${fields.email}`,
-      `Wedding date: ${fields.date || 'To be decided'}`,
-      `Wedding location: ${fields.location || 'To be decided'}`,
-      `Availability for a consultation: ${fields.availability || 'Flexible'}`,
-    ].join('\n');
+    const request = new FormData(form);
+    const sent = await fetch(form.action, { method: 'POST', body: request }).then(
+      (response) => response.ok,
+      () => false, // No connection.
+    );
 
-    status.textContent =
-      'Your consultation request is ready. If your email app did not open, contact info@tuttimotion.com directly.';
-    window.location.href = `mailto:info@tuttimotion.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    sending = false;
+    button.textContent = buttonLabel;
+    status.classList.toggle('error', !sent);
+    status.textContent = sent
+      ? 'Thank you. Your request has been sent.'
+      : 'Your request could not be sent. Please try again, or write to info@tuttimotion.com.';
+    if (!sent) return; // What the visitor typed stays in the form.
+
+    document.getElementById('sent-to')!.textContent = String(request.get('email'));
+    form.reset();
+    sentDialog.showModal();
   });
 </script>

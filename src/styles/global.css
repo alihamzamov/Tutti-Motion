@@ -142,6 +142,12 @@ h3{font-size:1.28rem;font-weight:500;letter-spacing:-.025em;line-height:1.25}
 .film-pending strong{font-size:clamp(1.1rem,2.5vw,1.8rem)}
 .film-pending span{font-size:.95rem;color:var(--light-text)}
 body:has(#film-dialog[open]){overflow:hidden}
+.contact-form .form-trap{position:absolute;left:-9999px}
+.form-note.error{color:var(--red);font-weight:600}
+#sent-dialog{width:min(430px,90vw);padding:34px;color:var(--ink);background:var(--print);border:1px solid var(--line);border-radius:3px;box-shadow:0 16px 50px #0008}
+#sent-dialog::backdrop{background:#110e0bcf;backdrop-filter:blur(4px)}
+#sent-dialog p:not(.eyebrow){color:var(--muted);margin-top:16px;overflow-wrap:anywhere}
+#sent-dialog .button{margin-top:24px}
 @media(max-width:930px){
   .header-inner{min-height:72px}
   .header nav{gap:17px;font-size:.86rem}
