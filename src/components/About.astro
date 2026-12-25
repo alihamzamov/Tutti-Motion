@@ -1,7 +1,11 @@
 ---
+import { getImage } from 'astro:assets';
 import orchestraPoster from '../assets/orchestra-poster.jpg';
 import orchestraVideo from '../assets/raymond-orchestra.mp4';
-import portrait from '../assets/raymond-violin.webp';
+import portrait from '../assets/raymond-travel.webp';
+
+// Shown at up to 418px, so 960px covers dense screens. Larger needs get the original file.
+const portraitSmall = await getImage({ src: portrait, width: 960, quality: 85 });
 ---
 
 <section id="about" class="about section-pad">
@@ -9,17 +13,26 @@ import portrait from '../assets/raymond-violin.webp';
     <div class="founder-layout">
       <div class="about-portrait">
         <figure class="portrait-print">
-          <img src={portrait.src} width={portrait.width} height={portrait.height} alt="Raymond You holding his violin">
+          <img
+            src={portrait.src}
+            srcset={`${portraitSmall.src} 960w, ${portrait.src} ${portrait.width}w`}
+            sizes="(max-width: 790px) 312px, 418px"
+            width={portrait.width}
+            height={portrait.height}
+            alt="Raymond You traveling, with a pagoda and mountains behind him"
+          >
           <figcaption>Raymond You · Violinist &amp; filmmaker</figcaption>
         </figure>
       </div>
       <div class="about-content">
         <p class="eyebrow">ABOUT THE FOUNDER</p>
         <h2>Meet <em>Raymond.</em></h2>
-        <p>I’m Raymond You, the founder of Tutti Motion. Based in Lexington, Kentucky, I’ve been creating videos for about a decade, but music has always been an important part of my life.</p>
-        <p>I studied violin performance at the University of Kentucky and performed with the UK Symphony Orchestra and at Brevard Music Center, where I had the opportunity to collaborate with internationally recognized musicians.</p>
-        <p>I also founded You Violin Studio, where I’ve taught students of different ages and experience levels for many years. Performing and teaching music has shaped how I approach rhythm, expression, and emotion — a perspective I bring to every film I create.</p>
-        <p><em>Tutti</em> means everyone together in music. That’s the spirit behind the name and the films we create.</p>
+        <p>I’m Raymond You, a violinist, filmmaker, and founder of Tutti Motion. Based in Lexington, Kentucky, I’ve been creating videos for about a decade.</p>
+        <p>I studied violin performance at the University of Kentucky, performed with the UK Symphony Orchestra and at Brevard Music Center, and had the opportunity to collaborate with internationally recognized musicians. Through my own teaching studio, You Violin Studio, I continue to share my love of music.</p>
+        <p>I also love to travel. Every journey broadens my perspective, opening my eyes to different cultures, ways of life, and the beauty in everyday moments.</p>
+        <p>Music has shaped the way I understand rhythm, expression, and emotion. I believe that sometimes, it’s the imperfections that make a moment perfect — the spontaneous laughter, trembling voices, and quiet moments in between.</p>
+        <p>Filmmaking, much like music, is a form of expression. Through my lens, I want to create a time capsule that’s true to you, preserving what makes your day real rather than trying to make every moment look perfect.</p>
+        <p>In music, <em>Tutti</em> means everyone together. That’s the spirit behind Tutti Motion.</p>
         <div class="team">
           <div><strong>Raymond You</strong><span>Founder</span></div>
           <div><strong>Ali Hamza</strong><span>Co-founder · Assistant Director</span></div>

@@ -1,8 +1,5 @@
 ---
 import filmStill from '../assets/curtis-dana.jpg';
-
-// The film's YouTube ID: the part after "v=" in its address.
-const youtubeId = 'my29klfKBq8';
 ---
 
 <dialog id="film-dialog" aria-labelledby="film-dialog-title">
@@ -14,38 +11,45 @@ const youtubeId = 'my29klfKBq8';
       </div>
       <button class="dialog-close" id="close-film" type="button" aria-label="Close wedding film">×</button>
     </div>
-    {/* The still shows until the player has loaded over it. */}
-    <div
-      class="dialog-video native-player"
-      id="film-player"
-      data-youtube-id={youtubeId}
-      style={`background-image:url(${filmStill.src})`}
-    ></div>
+    <div class="dialog-video native-player">
+      {/* data-stream is the film; data-src is a smaller copy, used only if the stream fails. */}
+      <video
+        id="film-player"
+        controls
+        playsinline
+        preload="metadata"
+        poster={filmStill.src}
+        data-src="/assets/curtis-dana.mp4"
+        data-stream="/assets/wedding-stream/film.m3u8"
+        hidden
+      ></video>
+      <div id="film-pending" class="film-pending" hidden>
+        <img src={filmStill.src} alt="Curtis and Dana on their wedding day">
+        <div>
+          <strong>Unable to load the film</strong>
+          <span>Please close this window and try again.</span>
+        </div>
+      </div>
+    </div>
   </div>
 </dialog>
 
 <script>
+  import { createFilmPlayer } from '../scripts/film-player';
+
   const dialog = document.getElementById('film-dialog') as HTMLDialogElement;
-  const player = document.getElementById('film-player');
-  const closeButton = document.getElementById('close-film');
-  let opener = null;
+  const closeButton = document.getElementById('close-film')!;
+  const film = createFilmPlayer(
+    document.getElementById('film-player') as HTMLVideoElement,
+    document.getElementById('film-pending')!,
+  );
+  let opener: HTMLElement | null = null;
 
-  // The player is added when the dialog opens, so visitors who don't watch never contact YouTube.
-  function loadFilm() {
-    const frame = document.createElement('iframe');
-    frame.title = 'Curtis and Dana wedding film';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer.
-    frame.src = `https://www.youtube-nocookie.com/embed/${player.dataset.youtubeId}?autoplay=1&playsinline=1&rel=0`;
-    player.replaceChildren(frame);
-  }
-
-  document.querySelectorAll('.play-film').forEach((button) =>
+  document.querySelectorAll<HTMLElement>('.play-film').forEach((button) =>
     button.addEventListener('click', () => {
       opener = button;
-      loadFilm();
       dialog.showModal();
+      film.start();
       closeButton.focus();
     }),
   );
@@ -58,7 +62,7 @@ const youtubeId = 'my29klfKBq8';
   });
 
   dialog.addEventListener('close', () => {
-    player.replaceChildren(); // Removing the player stops the film.
+    film.stop();
     opener?.focus();
   });
 </script>

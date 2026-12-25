@@ -19,6 +19,7 @@
 
 <script>
   const form = document.getElementById('inquiry') as HTMLFormElement;
+  const status = document.getElementById('form-status')!;
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -37,7 +38,7 @@
       `Availability for a consultation: ${fields.availability || 'Flexible'}`,
     ].join('\n');
 
-    document.getElementById('form-status').textContent =
+    status.textContent =
       'Your consultation request is ready. If your email app did not open, contact info@tuttimotion.com directly.';
     window.location.href = `mailto:info@tuttimotion.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });

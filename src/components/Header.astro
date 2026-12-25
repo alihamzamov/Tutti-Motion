@@ -20,10 +20,10 @@ import Brand from './Brand.astro';
 </header>
 
 <script>
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('#navigation');
+  const toggle = document.querySelector('.menu-toggle')!;
+  const nav = document.querySelector('#navigation')!;
 
-  function setMenu(open) {
+  function setMenu(open: boolean) {
     nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');

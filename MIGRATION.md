@@ -2,15 +2,28 @@
 
 Moving the Tutti Motion wedding films site from ChatGPT Sites
 (`tutti-motion-films.evenpumpkin11.chatgpt.site`) to a standalone project for Vercel.
-This is a migration, not a redesign. Checked on December 23 and 24, 2026.
+This is a migration, not a redesign. Checked on December 24, 2026.
 
 ## What the original is
 
 - One page of plain HTML, one stylesheet, one script. No framework, no build step, no backend.
-- The host serves the original, unminified source, so the migration works from the real code
-  rather than from a visual copy.
-- No source export was provided. The `Website Claude Code` folder in OneDrive is a different
-  website (general videography, packages, portfolio) and was not used.
+- The host serves the original, unminified source, so the migration works from the real code rather
+  than from a visual copy.
+- No source export was provided. The project already on the Desktop is an earlier migration, not an
+  export. It was read for reference and not changed.
+
+## What changed since the earlier migration
+
+The earlier migration is the version on tuttimotion.com as of December 24, 2026. The original has
+been updated since then:
+
+| Part | On tuttimotion.com now | In the original, and in this project |
+| --- | --- | --- |
+| Curtis & Dana film | YouTube player | Plays from the site itself |
+| Film card | "Watch the film" | "Watch the film · 7:50" |
+| About photo | Raymond with his violin | Raymond traveling, shown larger |
+| About text | Earlier version | Rewritten |
+| Contact text | Earlier version | Rewritten |
 
 ## Inventory of the original
 
@@ -20,27 +33,31 @@ This is a migration, not a redesign. Checked on December 23 and 24, 2026.
 | --- | --- | --- |
 | Header | `#top` | Stamp logo, name, 5 navigation links, menu button at 790px and below |
 | Hero | `#film` | Headline, consultation button, Curtis & Dana featured film card |
-| Film dialog | opens from the card | Title, close button, "Film playback coming soon" |
+| Film dialog | opens from the card | Title, close button, film player, "Unable to load the film" message |
 | Our approach | `#experience` | Heading, copy, quote, 3 details |
-| About | `#about` | Raymond's portrait and story, Raymond You and Ali Hamza credits |
+| About | `#about` | Raymond's photo and story, Raymond You and Ali Hamza credits |
 | Orchestra | inside `#about` | Performance video with poster, caption, copy |
 | Process | `#process` | 3 numbered steps |
-| Contact | `#contact` | Copy, email link, location, consultation form |
+| Contact | `#contact` | Copy, email link, location, consultation form with 6 fields |
 | Footer | none | Logo, copyright with the current year, email link |
 
 ### Media
 
-| File | Size | Used for | In this project |
-| --- | --- | --- | --- |
-| `logo.png` | 512 x 512, 206 KB | Header, footer, home-screen icon | Original kept. Header and footer use a 276px copy (32 KB) |
-| `favicon.png` | 64 x 64, 7 KB | Browser tab icon | Original file |
-| `raymond-violin.webp` | 595 x 943, 32 KB | About portrait | Original file |
-| `orchestra-poster.jpg` | 1230 x 720, 127 KB | Video poster | Original file |
-| `raymond-orchestra.mp4` | 1230 x 720, 58 s, 11.3 MB | Orchestra video | Original file |
-| Curtis & Dana still | 1280 x 720, 161 KB | Film card and dialog | Same file YouTube serves, now stored here as `curtis-dana.jpg` |
+Every file below is in this project exactly as the original served it.
 
-The photos and video are already compressed for the web. Compressing the film still again would
-have saved about 14% and cost visible quality, so only the logo was resized.
+| File | Size | Used for | Notes |
+| --- | --- | --- | --- |
+| `wedding-stream/` | 910 x 512, 7:50, 64.3 MB | The film | Playlist, header file and 47 pieces |
+| `curtis-dana.mp4` | 910 x 512, 7:50, 25.1 MB | Backup if the stream fails | Same picture size, more heavily compressed |
+| `raymond-orchestra.mp4` | 1230 x 720, 58 s, 11.3 MB | Orchestra video | |
+| `orchestra-poster.jpg` | 1230 x 720, 127 KB | Orchestra video poster | |
+| `raymond-travel.webp` | 1536 x 1152, 193 KB | About photo | Most screens get a 960px copy (about 100 KB) |
+| `curtis-dana.jpg` | 1280 x 720, 161 KB | Film card, player and link previews | The original loaded it from YouTube |
+| `logo.png` | 512 x 512, 206 KB | Header, footer, home-screen icon | Header and footer use a 276px copy (32 KB) |
+| `favicon.png` | 64 x 64, 7 KB | Browser tab icon | |
+| `raymond-violin.webp` | 595 x 943, 32 KB | Nothing | The earlier About photo. Still on the original server but not on the page. Kept in `src/assets/unused/` and not published |
+
+The videos are already compressed for the web, so compressing them again would only lose quality.
 
 ### Fonts
 
@@ -50,11 +67,11 @@ Georgia (then Times New Roman).
 ### Behaviour
 
 - Mobile menu: opens and closes, updates its accessible label, closes when a link is chosen.
-- Film dialog: opens from the card, closes with the button, Escape or a click outside, and returns
-  focus to the card. It can already play a film if it is given a video file, but the original has
-  none.
-- Consultation form: checks the required fields, then opens the visitor's own email app with a
-  message addressed to `info@tuttimotion.com`. It sends nothing itself.
+- Film dialog: opens from the card and starts the film. Closes with the button, Escape or a click
+  outside, which stops the film and returns focus to the card.
+- Film playback: the stream first, then the smaller copy, then an error message.
+- Consultation form: checks the required fields, then opens the visitor's own email app with a message
+  addressed to `info@tuttimotion.com`. It sends nothing itself.
 - Footer year fills in from the current date.
 - Smooth scrolling, a sticky header, hover and focus styles, and reduced-motion support.
 - Breakpoints at 930px, 790px and 520px.
@@ -64,101 +81,104 @@ Georgia (then Times New Roman).
 | Dependency | Now |
 | --- | --- |
 | Hosting | Any static host. Set up for Vercel |
-| Bot-check script the host injected into the page | Gone. It was not part of the site |
+| The host can't send part of a file, so the film was cut into pieces to make skipping work | Kept, because the pieces are also the better-quality copy. They work on any host |
+| For the same reason, visitors couldn't skip ahead in the orchestra video | Works on Vercel, which can send part of a file |
 | Unknown addresses showed the homepage | Rebuilt in `src/pages/404.astro` |
+| Bot-check script the host injected into the page | Gone. It was not part of the site |
 | Film still loaded from YouTube (external, not ChatGPT) | Stored in the project |
 | Backend, database, accounts | None existed |
 
 ## Checklist
 
 "Compared" means the original's exact files and this project were run side by side and measured by
-script in Chrome.
+script in Chrome. As a check on the script itself, the version now on tuttimotion.com was measured the
+same way, and it reported thousands of differences.
 
-- [x] Every section, heading and paragraph matches the original text exactly, apart from the film
-      (see "The film")
-- [x] All media files are present and load
-- [x] Layout matches: every element compared at 17 widths from 320px to 1920px, including both sides
-      of each breakpoint, plus the open menu and open dialog. No element moved
-- [x] Colours, type, spacing, borders and shadows match: every computed style compared. The
-      stylesheet is the original, apart from the rules for the film player
-- [x] Hover, focus and transition styles match
-- [x] Every navigation link lands on its section, by click and by direct address
-- [x] Mobile menu works
-- [x] Film dialog works, including all three ways to close it, and by keyboard
-- [x] The film plays in the dialog with sound, stops when the dialog closes, and fits on screens from
-      320px phones to 1920px, including a phone held sideways
-- [x] Orchestra video plays and seeks
-- [x] Consultation form: required fields enforced, and the prepared email is identical to the
+### Content
+- [x] Every heading, paragraph, label, button and link matches the original
+- [x] Header, hero, approach, about, orchestra, process, contact and footer all present
+- [x] Curtis & Dana film card and film dialog
+- [x] Raymond You and Ali Hamza credits
+- [x] Orchestra performance video with poster and caption
+- [x] Three-step process
+- [x] Consultation form with all 6 fields
+
+### Media
+- [x] Every original file present, unchanged, and loading
+- [x] Film stream (playlist, header file, 47 pieces) and the smaller backup
+
+### Design
+- [x] Layout: every element compared at 30 widths from 320px to 2560px, including both sides of each
+      breakpoint. No element moved
+- [x] Colours, type, spacing, borders and shadows: every computed style compared. None differ, apart
+      from the invisible image dimensions listed below. The stylesheet is the original file, unchanged
+- [x] The open menu, open film dialog and error message, and every control's hover, focus and pressed
+      styles
+- [x] Full-page screenshots at phone, tablet and desktop size, compared pixel by pixel. Only the two
+      resized images and the video's own control bar differ, and not visibly
+
+### Behaviour
+- [x] Every navigation link lands on its section
+- [x] Mobile menu
+- [x] Film: opens, plays, skips, ends, all three ways to close, focus returns to the card
+- [x] Film backup and error message, by blocking the files
+- [x] Orchestra video plays and skips
+- [x] Form: required fields and email format enforced, and the prepared email is identical to the
       original's, including accents, emoji and line breaks
 - [x] Unknown addresses show the homepage, with a proper "not found" status
-- [x] Production build succeeds from a clean install
+- [x] Reduced motion, and a film picture that fails to load
+
+### Independence and delivery
+- [x] No request to ChatGPT Sites, YouTube or any other outside server
+- [x] Production build succeeds from a clean install, and `npm run dev` works
 - [x] No console errors, no broken links, no missing files
-- [x] No requests to ChatGPT Sites, and none to any other outside server until a visitor opens the film
+- [x] Chrome, Firefox, and WebKit (Safari's engine) on a Mac. All three play the film
+- [x] Accessibility check (axe) gives the same result as the original
 - [x] ZIP unpacks and builds on its own
-- [x] First published at <https://tutti-motion-website.vercel.app> on December 23, 2026. Every file
-      matched the tested build, and the layout, links, menu, film, video, form, link-preview tags and
-      unknown addresses were checked again there
-- [x] Published again the same day from a new Vercel project that builds from GitHub, at the same
-      address. The text, media files, mobile menu, film dialog and unknown addresses were checked again
-- [x] Live at <https://tuttimotion.com> since December 24, 2026. The security certificate, the forward
-      from `www`, the media files, link-preview tags and unknown addresses were checked there, and the
-      domain's email records are the same as before
-- [x] WebKit, the engine in Safari: layout and colours match at three widths, the videos play, and the
-      form prepares the same email
 
 ## Not tested
 
-- The film playing at `tuttimotion.com`. YouTube says it will play there, but it hasn't been watched at
-  that address.
-- Firefox.
-- Real phones and tablets. Their layouts were checked at phone and tablet screen widths on a Mac.
-- Sending the message from an email app. The prepared message was checked, but not sent.
+- **On Vercel.** Nothing was published, as asked. To stand in for it, the film was tested on a server
+  that labels its files wrongly, and it still played.
+- **Real phones and tablets.** Their layouts were checked at phone and tablet widths on a Mac.
+- **Sending the message from an email app.** The prepared message was checked, but not sent.
 
-## The film
-
-The original had no film, only a "coming soon" message. At your request on December 23, 2026, the card
-now plays the copy on Raymond's YouTube channel, which is unlisted there.
-
-- The card says "Watch the film" instead of "Playback coming soon", and its spoken label starts with
-  "Watch" instead of "Preview".
-- The player is YouTube's, so it has YouTube's controls and logo.
-- Safari doesn't let embedded players start with sound, so visitors there press play once more.
-- After a click inside the player, Escape goes to YouTube and no longer closes the dialog. The close
-  button and a click outside it still do.
-- On short screens the player shrinks so the whole film fits. Otherwise it has the same size and place
-  as the original's.
-
-## Other differences from the original
+## Differences from the original
 
 None of these changes how the page looks.
 
-- The logo is delivered at a sensible size (see Media).
+- The logo and About photo are delivered at sensible sizes. The page's images total 422 KB instead of
+  678 KB.
 - The film still is stored here instead of loading from YouTube.
-- Images state their dimensions, so the page no longer shifts while they load.
+- Images state their dimensions, so the page doesn't shift while they load.
 - Unknown addresses return "not found" to search engines. The original reported success for every
   address, including ones that never existed.
-- The page has a canonical link and link-preview tags, so shared links show the title and the film
-  still.
+- The page has a canonical link and link-preview tags, the same ones tuttimotion.com has now, so shared
+  links show the title and the film still.
+
+## Carried over unchanged
+
+These are in the original too. They were left alone because this is a migration.
+
+- On a phone held sideways, the film is taller than the screen and visitors have to scroll inside the
+  dialog to see all of it, or use full screen. The version now on tuttimotion.com shrinks its player to
+  fit instead.
+- In Safari, the red buttons fade in for a fifth of a second as the page loads.
+- The accessibility check finds one issue, in three places: the spoken labels on the two logo links and
+  the film card don't contain the words shown on screen, which can confuse voice control.
 
 ## Missing originals
 
-- **The Curtis & Dana film file.** It was never on the original site. It is only needed if you want to
-  show the film without YouTube.
-- **Larger masters** of the portrait (595 x 943), the film still (1280 x 720) and the orchestra clip
-  (1230 x 720). These are the versions the original site used, and they are only needed if you want
-  them sharper or bigger.
+- **The full-size Curtis & Dana film.** The original site only has it at 910 x 512. YouTube has it in
+  up to 1080p, so the player now on tuttimotion.com can look sharper than this one, mostly on large
+  screens and in full screen.
+- **Larger masters** of the film still (1280 x 720) and the orchestra clip (1230 x 720). Only needed if
+  you want them sharper or bigger.
 
 ## Services and credentials
 
 - A Vercel account on the Pro plan. Vercel's terms limit the free plan to non-commercial use.
-- A GitHub account, `alihamzamov`, which holds the code. Vercel publishes from it.
-- Access to the DNS settings for `tuttimotion.com`, if they ever need changing. They are at Squarespace,
-  in the account that was made when the domain was bought through Google Workspace.
-- YouTube hosts the film. The site needs no account or key for it.
+- A GitHub account, to publish through.
+- Access to the DNS settings for `tuttimotion.com`, only if they need changing.
 - The site itself needs no API keys, passwords or environment variables.
-
-## Carried over unchanged
-
-An automated accessibility check (axe) gives the same result on both sites. It finds one issue, in
-three places: the spoken labels on the two logo links and the film card don't contain the words
-shown on screen, which can confuse voice control.
+- Only if the form should send by itself: an account with an email service. The README compares two.

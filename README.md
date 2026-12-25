@@ -1,14 +1,15 @@
 # Tutti Motion website
 
 The Tutti Motion wedding films site: one page, built with [Astro](https://astro.build) into plain
-HTML, CSS and a little JavaScript. There is no server, database or account system behind it.
+HTML, CSS and a little JavaScript. It has no server, database or accounts, and uses nothing from
+ChatGPT Sites.
 
-`MIGRATION.md` records how it was moved from ChatGPT Sites and what was checked.
+[MIGRATION.md](MIGRATION.md) records what was moved, what was checked, and what is still missing.
 
 ## Run it on your computer
 
 1. Install Node.js 26 (the LTS version) from [nodejs.org](https://nodejs.org).
-2. In this folder, run:
+2. Open a terminal in this folder and run:
 
 ```bash
 npm install
@@ -20,80 +21,94 @@ npm run dev
 
 3. Open <http://localhost:4321>. The page updates as you save changes.
 
-To check the finished version instead, run `npm run build` and then `npm run preview`. The build
-goes into `dist/`.
+To check the finished version instead, run `npm run build` and then `npm run preview`. The build goes
+into `dist/`.
 
-`npm install` may report vulnerabilities in `svgo`, a tool inside Astro that only runs while
-building and that this site doesn't use. Don't run `npm audit fix --force`: it would replace Astro
-with a version two major releases older.
+`npm install` may report vulnerabilities in `svgo`. That is a tool inside Astro that works on SVG files
+while the site is being built, and this site has none. Don't run `npm audit fix --force`: it would
+replace Astro with a version two major releases older.
 
-## Publish changes
+## Put it on Vercel
 
-The site is live at <https://tuttimotion.com>. Its code is in the GitHub repository
+### Update tuttimotion.com
+
+tuttimotion.com is built from the GitHub repository
 [alihamzamov/Tutti-Motion](https://github.com/alihamzamov/Tutti-Motion), which is connected to the
-Vercel project `tutti-motion-website`. Every change pushed to the `main` branch goes live by itself,
-usually within a minute.
+Vercel project `tutti-motion-website`. **Anything pushed to the `main` branch goes live by itself**, so
+use another branch first:
 
-To publish from this folder, save your changes as a commit, with your own short description:
-
-```bash
-git add -A && git commit -m "Describe the change"
-```
-
-Then push it:
+1. In your copy of the repository, start a branch:
 
 ```bash
-git push
+git switch -c updated-site
 ```
 
-To try a change without touching the live site, push it to another branch instead. Vercel gives that
-branch its own preview address.
+2. The first time, replace everything in that copy with the contents of this folder, except
+   `node_modules` and `dist`. Leave its hidden `.git` folder where it is. After that, just make your
+   changes there.
+3. Save and push it:
 
-Publish only through GitHub. Anything put live another way, such as by dragging a folder onto the
-Vercel project, is replaced by the next push.
+```bash
+git add -A && git commit -m "Update the site"
+```
 
-The site needs Vercel's Pro plan ($20 a month in December 2026), because the free Hobby plan is
-limited to "personal or non-commercial use" ([terms, section 4](https://vercel.com/legal/terms)).
-There is no `vercel.json` because none is needed. Vercel recognises Astro by itself, so leave every
-setting as it is.
+```bash
+git push -u origin updated-site
+```
+
+4. In Vercel, open the project's **Deployments** and visit the preview of that branch. tuttimotion.com
+   has not changed yet.
+5. When you are happy with it, merge the branch into `main` on GitHub. That publishes it.
+
+### Or start a new Vercel project
+
+1. Push this folder to a new GitHub repository.
+2. Import that repository at [vercel.com/new](https://vercel.com/new). Vercel recognises Astro by
+   itself, so leave every setting as it is and select **Deploy**.
+
+### Plan and limits
+
+- **The site needs Vercel's Pro plan** ($20 a month in December 2026). The free Hobby plan is only for
+  "personal or non-commercial use" ([terms](https://vercel.com/legal/terms)).
+- **Publish through GitHub rather than the `vercel` command.** This project is about 101 MB, nearly all
+  of it video, and [command-line uploads](https://vercel.com/docs/limits#static-file-uploads) are
+  limited to 100 MB on Hobby (1 GB on Pro).
+- There is no `vercel.json` because the site doesn't need one.
 
 ### The domain
 
-`tuttimotion.com` has pointed to Vercel since December 24, 2026, and `www.tuttimotion.com` forwards to
-it. The domain was bought through Google Workspace, which bills it. Its settings are at Squarespace:
-
-1. Go to `squarespace.com/login`, click **Continue with Google**, and choose the Google Workspace
-   account the domain was bought with. The domain doesn't show up under other logins.
-2. Open **Domains > tuttimotion.com > DNS**. Squarespace asks you to confirm with Google before you
-   can change anything.
-
-These two records, under **Custom records**, connect the site:
+`tuttimotion.com` points to Vercel, and `www.tuttimotion.com` forwards to it. The domain was bought
+through Google Workspace, and its settings are at Squarespace: go to `squarespace.com/login`, choose
+**Continue with Google**, and use the Google Workspace account it was bought with. Then open
+**Domains > tuttimotion.com > DNS**. These two records connect the site:
 
 | Type | Name | Value |
 | --- | --- | --- |
 | A | @ | `216.150.1.1` |
 | CNAME | www | `b4cdbacf8271f6ed.vercel-dns-016.com` |
 
-**Leave the MX and TXT records and the nameservers alone.** They carry the email. If they go,
+**Leave the MX and TXT records and the nameservers alone.** They carry the email. Without them
 `info@tuttimotion.com` stops receiving mail, and that is the address the consultation form uses.
 
-Deleting the Vercel project takes the site offline. If you ever make a new one, add both addresses
-under **Domains** there and use the records Vercel shows you, because the `www` value can be different.
+If you ever make a new Vercel project for this domain, add both addresses under its **Domains** and use
+the records Vercel shows you, because the `www` value can be different.
 
-To go back to the old Squarespace page, replace the two records above with the old ones: A records for
-`@` with `198.185.159.144`, `198.185.159.145`, `198.49.23.144` and `198.49.23.145`, and a CNAME for
-`www` with `ext-sq.squarespace.com`.
+To go back to the old Squarespace page, replace the two records with A records for `@` with
+`198.185.159.144`, `198.185.159.145`, `198.49.23.144` and `198.49.23.145`, and a CNAME for `www` with
+`ext-sq.squarespace.com`.
 
 ### Environment variables
 
-None are required.
+None are required. There are no API keys or passwords.
 
 | Name | Needed? | What it does |
 | --- | --- | --- |
 | `SITE_URL` | Optional | The site's public address, such as `https://tuttimotion.com`. Used for the canonical link and for the picture and title shown when someone shares the site. |
 | `VERCEL_PROJECT_PRODUCTION_URL` | Set by Vercel | Used when `SITE_URL` is empty. Needs **Enable access to System Environment Variables** to be on, under **Settings > Environment Variables**. |
 
-If neither is available the site works the same, but shared links have no preview picture.
+Without either, the site works the same, but shared links have no preview picture. To try it on your own
+computer, put it in front of the command: `SITE_URL=https://tuttimotion.com npm run build`. A `.env`
+file has no effect.
 
 ## Change the site
 
@@ -107,18 +122,20 @@ If neither is available the site works the same, but shared links have no previe
 
 ### The Curtis & Dana film
 
-The card plays the film from
-[Raymond's YouTube channel](https://www.youtube.com/watch?v=my29klfKBq8), inside the page. YouTube
-is only contacted when a visitor opens it.
+The film plays from the site itself, not from YouTube. Its files are in `public/assets/`:
 
-- **It is unlisted on YouTube.** Every visitor to this site can still watch it. It stops playing
-  here if it is made private, deleted, or has embedding turned off.
-- **To show a different film,** change `youtubeId` in `src/components/FilmDialog.astro`. The names
-  and date are in that file and in `Hero.astro`, and the picture is `src/assets/curtis-dana.jpg`.
-- **When testing, open the site at `localhost`.** YouTube refuses to play this film on a numeric
-  address such as `127.0.0.1`.
-- **In Safari, visitors press play once more** inside the player, because Safari doesn't let
-  embedded players start with sound.
+| File | What it is |
+| --- | --- |
+| `wedding-stream/` | The film, cut into 47 ten-second pieces with a playlist (`film.m3u8`). This is what visitors watch |
+| `curtis-dana.mp4` | A smaller, lower-quality copy, played only if the stream fails |
+
+Keep the names inside `wedding-stream/`, because the playlist refers to them. The player is
+`src/scripts/film-player.ts`.
+
+Both copies are 910 x 512, the only size the original site had. To replace the film, make a new set of
+pieces, playlist and smaller copy from the full-size file. If the new film is encoded differently, such
+as in 1080p, `PIECE_TYPE` at the top of the player has to match it. The names and date are in
+`Hero.astro` and `FilmDialog.astro`, and the picture is `src/assets/curtis-dana.jpg`.
 
 ## The consultation form
 
@@ -126,14 +143,14 @@ The form sends nothing by itself. It opens the visitor's own email app with a me
 `info@tuttimotion.com` filled in, and the visitor presses send. If they have no email app set up,
 nothing opens, and the page tells them to write to the address directly.
 
-To have requests arrive without the visitor's email app, use one of these:
+To have requests arrive without the visitor's email app, the site would need one of these services:
 
-- **[Formspree](https://formspree.io) (recommended).** It forwards each request to your inbox and
-  needs no server code. You need an account and the form ID it gives you. The free plan covers 50
-  requests a month.
-- **[Resend](https://resend.com).** It sends from your own domain. You need an account, a secret API
-  key stored in Vercel, extra DNS records on `tuttimotion.com`, and a small server function added to
-  this project.
+| | [Resend](https://resend.com) (recommended) | [Formspree](https://formspree.io) |
+| --- | --- | --- |
+| Cost in December 2026 | Free up to 3,000 emails a month | Free up to 50 requests a month, but described as "for testing and development". Otherwise from $15 a month |
+| You need | An account, and extra DNS records on `tuttimotion.com` | An account |
+| Vercel needs | A secret API key as an environment variable | Nothing |
+| Change to this project | A small server function | None beyond the form |
 
-Either one means changing the script in `src/components/ConsultationForm.astro`, and the note under
+Either way, the script in `src/components/ConsultationForm.astro` changes, and so does the note under
 the button that says nothing is sent automatically.
