@@ -96,7 +96,8 @@ script in Chrome. As a check on the script itself, the earlier migration was mea
 it reported thousands of differences.
 
 ### Content
-- [x] Every heading, paragraph, label, button and link matches the original
+- [x] Every heading, paragraph, label, button and link matches the original, apart from the note under
+      the form, which changed later (see "Differences from the original")
 - [x] Header, hero, approach, about, orchestra, process, contact and footer all present
 - [x] Curtis & Dana film card and film dialog
 - [x] Raymond You and Ali Hamza credits
@@ -113,7 +114,8 @@ it reported thousands of differences.
       breakpoint. No element moved
 - [x] Colours, type, spacing, borders and shadows: every computed style compared. None differ, apart
       from the invisible image dimensions listed below. The stylesheet is the original file, apart from
-      the film size rule added after this comparison (see "Differences from the original")
+      the rules for the film's size and the form's pop-up and messages, added after this comparison
+      (see "Differences from the original")
 - [x] The open menu, open film dialog and error message, and every control's hover, focus and pressed
       styles
 - [x] Full-page screenshots at phone, tablet and desktop size, compared pixel by pixel. Only the two
@@ -128,11 +130,15 @@ it reported thousands of differences.
 - [x] Form: required fields and email format enforced, and the prepared email is identical to the
       original's, including accents, emoji and line breaks. This was before the form began sending
       requests itself (see "Differences from the original")
+- [x] Form, now that it sends requests itself: a test request from a branch preview was delivered to
+      `info@tuttimotion.com`, with replies going to the visitor. Incomplete requests and spam are
+      refused, and if sending fails, the page says so and keeps what was typed
 - [x] Unknown addresses show the homepage, with a proper "not found" status
 - [x] Reduced motion, and a film picture that fails to load
 
 ### Independence and delivery
-- [x] No request to ChatGPT Sites, YouTube or any other outside server
+- [x] The page makes no request to ChatGPT Sites, YouTube or any other outside server. Only the form's
+      function contacts one: Resend
 - [x] Production build succeeds from a clean install, and `npm run dev` works
 - [x] No console errors, no broken links, no missing files
 - [x] Chrome, Firefox, and WebKit (Safari's engine) on a Mac. All three play the film

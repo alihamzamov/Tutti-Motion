@@ -121,9 +121,9 @@ The consultation form needs one secret key. Everything else is optional.
 | `SITE_URL` | Optional | The site's public address, such as `https://tuttimotion.com`. Used for the canonical link and for the picture and title shown when someone shares the site. |
 | `VERCEL_PROJECT_PRODUCTION_URL` | Set by Vercel | Used when `SITE_URL` is empty. Needs **Enable access to System Environment Variables** to be on, under **Settings > Environment Variables**. |
 
-Without either of the last two, the site works the same, but shared links have no preview picture. To try it on your own
-computer, put it in front of the command: `SITE_URL=https://tuttimotion.com npm run build`. A `.env`
-file has no effect.
+Without either of the last two, the site works the same, but shared links have no preview picture. To
+try `SITE_URL` on your own computer, put it in front of the command:
+`SITE_URL=https://tuttimotion.com npm run build`. A `.env` file has no effect.
 
 ## Change the site
 
