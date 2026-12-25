@@ -1,8 +1,8 @@
 # Tutti Motion website
 
 The Tutti Motion wedding films site: one page, built with [Astro](https://astro.build) into plain
-HTML, CSS and a little JavaScript. It has no server, database or accounts, and uses nothing from
-ChatGPT Sites.
+HTML, CSS and a little JavaScript. One small function sends the consultation form. There is no database
+or sign-in, and it uses nothing from ChatGPT Sites.
 
 [MIGRATION.md](MIGRATION.md) records what was moved, what was checked, and what is still missing.
 
@@ -23,6 +23,9 @@ npm run dev
 
 To check the finished version instead, run `npm run build` and then `npm run preview`. The build goes
 into `dist/`.
+
+The consultation form can't send from your computer, because its function only runs on Vercel, so it
+shows its error message there. Try the form on a branch preview instead (see below).
 
 `npm install` may report vulnerabilities in `svgo`. That is a tool inside Astro that works on SVG files
 while the site is being built, and this site has none. Don't run `npm audit fix --force`: it would
@@ -89,6 +92,15 @@ through Google Workspace, and its settings are at Squarespace: go to `squarespac
 | A | @ | `216.150.1.1` |
 | CNAME | www | `b4cdbacf8271f6ed.vercel-dns-016.com` |
 
+These three let [Resend](https://resend.com) send the form's emails from `forms.tuttimotion.com`. Resend
+lists their full values under **Domains**:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| TXT | resend._domainkey.forms | Starts with `p=MIGfMA0G` |
+| CNAME | send.forms | `send.forge.rmta.net` |
+| CNAME | rsend.forms | `rsend.forge.rmta.net` |
+
 **Leave the MX and TXT records and the nameservers alone.** They carry the email. Without them
 `info@tuttimotion.com` stops receiving mail, and that is the address the consultation form uses.
 
@@ -101,14 +113,15 @@ To go back to the old Squarespace page, replace the two records with A records f
 
 ### Environment variables
 
-None are required. There are no API keys or passwords.
+The consultation form needs one secret key. Everything else is optional.
 
 | Name | Needed? | What it does |
 | --- | --- | --- |
+| `RESEND_API_KEY` | For the form | Lets the site send email through Resend. It is set in Vercel for Production and Preview. To replace it, make a new key with **Sending access** at Resend, save it in Vercel, and redeploy. Never put it in this repository, which is public. |
 | `SITE_URL` | Optional | The site's public address, such as `https://tuttimotion.com`. Used for the canonical link and for the picture and title shown when someone shares the site. |
 | `VERCEL_PROJECT_PRODUCTION_URL` | Set by Vercel | Used when `SITE_URL` is empty. Needs **Enable access to System Environment Variables** to be on, under **Settings > Environment Variables**. |
 
-Without either, the site works the same, but shared links have no preview picture. To try it on your own
+Without either of the last two, the site works the same, but shared links have no preview picture. To try it on your own
 computer, put it in front of the command: `SITE_URL=https://tuttimotion.com npm run build`. A `.env`
 file has no effect.
 
@@ -120,7 +133,7 @@ file has no effect.
 | Colours, fonts, spacing | `src/styles/global.css` |
 | Photos and the orchestra video | Replace the file in `src/assets/`, keeping its name |
 | Browser tab title and search description | `src/layouts/Layout.astro` |
-| Contact email address | `Contact.astro`, `ConsultationForm.astro` and `Footer.astro` |
+| Contact email address | `Contact.astro`, `ConsultationForm.astro` and `Footer.astro`, and `TO` in `api/consultation.js` |
 
 ### The Curtis & Dana film
 
@@ -141,18 +154,20 @@ as in 1080p, `PIECE_TYPE` at the top of the player has to match it. The names an
 
 ## The consultation form
 
-The form sends nothing by itself. It opens the visitor's own email app with a message to
-`info@tuttimotion.com` filled in, and the visitor presses send. If they have no email app set up,
-nothing opens, and the page tells them to write to the address directly.
+When a visitor presses **Request a consultation**, the page sends what they typed to
+`api/consultation.js`, a small function that Vercel runs. It emails the request to
+`info@tuttimotion.com` through [Resend](https://resend.com), and the page shows a thank-you pop-up.
+Pressing Reply on that email writes back to the visitor.
 
-To have requests arrive without the visitor's email app, the site would need one of these services:
+If sending fails, the page says so, keeps what the visitor typed, and asks them to try again or write to
+the address directly.
 
-| | [Resend](https://resend.com) (recommended) | [Formspree](https://formspree.io) |
-| --- | --- | --- |
-| Cost in December 2026 | Free up to 3,000 emails a month | Free up to 50 requests a month, but described as "for testing and development". Otherwise from $15 a month |
-| You need | An account, and extra DNS records on `tuttimotion.com` | An account |
-| Vercel needs | A secret API key as an environment variable | Nothing |
-| Change to this project | A small server function | None beyond the form |
+| To find or change | Look in |
+| --- | --- |
+| The fields, the pop-up and the messages on the page | `src/components/ConsultationForm.astro` |
+| The email's wording, sender and recipient | `api/consultation.js` |
+| Emails that were sent, and why one failed | [Resend](https://resend.com/emails), which keeps them for 30 days |
+| Errors from the function | The project's **Logs** in Vercel |
 
-Either way, the script in `src/components/ConsultationForm.astro` changes, and so does the note under
-the button that says nothing is sent automatically.
+Resend's free plan sends up to 100 emails a day and 3,000 a month. To keep out automated spam, the form
+has a hidden field that visitors never see, and the function refuses any request that fills it in.

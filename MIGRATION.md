@@ -126,7 +126,8 @@ it reported thousands of differences.
 - [x] Film backup and error message, by blocking the files
 - [x] Orchestra video plays and skips
 - [x] Form: required fields and email format enforced, and the prepared email is identical to the
-      original's, including accents, emoji and line breaks
+      original's, including accents, emoji and line breaks. This was before the form began sending
+      requests itself (see "Differences from the original")
 - [x] Unknown addresses show the homepage, with a proper "not found" status
 - [x] Reduced motion, and a film picture that fails to load
 
@@ -147,12 +148,14 @@ it reported thousands of differences.
 - **Firefox and Safari on the live site.** Both engines played the film on a Mac before publishing, but
   the live site was only checked in a browser that uses Chrome's engine.
 - **Real phones and tablets.** Their layouts were checked at phone and tablet widths on a Mac.
-- **Sending the message from an email app.** The prepared message was checked, but not sent.
 
 ## Differences from the original
 
-Only the first of these changes how the page looks, and only on short screens.
+Only the first two change what visitors see.
 
+- The consultation form sends the request itself, through Resend, and confirms it with a pop-up. The
+  original opened the visitor's own email app with a message filled in, which they then had to send. The
+  note under the button changed to match, and there is a message for when sending fails.
 - The film shrinks to fit short screens, such as a phone held sideways or a small laptop window. In the
   original it is taller than the screen there, and visitors have to scroll to see all of it.
 - The logo and About photo are delivered at sensible sizes. The page's images total 422 KB instead of
@@ -185,5 +188,5 @@ These are in the original too. They were left alone because this is a migration.
 - A Vercel account on the Pro plan. Vercel's terms limit the free plan to non-commercial use.
 - A GitHub account, to publish through.
 - Access to the DNS settings for `tuttimotion.com`, only if they need changing.
-- The site itself needs no API keys, passwords or environment variables.
-- Only if the form should send by itself: an account with an email service. The README compares two.
+- A Resend account, on the free plan, to send the form's emails. Its key is in Vercel as
+  `RESEND_API_KEY`. The site needs no other keys or passwords.
