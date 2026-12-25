@@ -2,7 +2,8 @@
 
 Moving the Tutti Motion wedding films site from ChatGPT Sites
 (`tutti-motion-films.evenpumpkin11.chatgpt.site`) to a standalone project for Vercel.
-This is a migration, not a redesign. Checked on December 24, 2026.
+This is a migration, not a redesign. Checked on December 24, 2026, and live at
+<https://tuttimotion.com> since the same day.
 
 ## What the original is
 
@@ -14,10 +15,10 @@ This is a migration, not a redesign. Checked on December 24, 2026.
 
 ## What changed since the earlier migration
 
-The earlier migration is the version on tuttimotion.com as of December 24, 2026. The original has
-been updated since then:
+The earlier migration was on tuttimotion.com until this project replaced it on December 24, 2026. The
+original had been updated in between:
 
-| Part | On tuttimotion.com now | In the original, and in this project |
+| Part | In the earlier migration | In the original, and in this project |
 | --- | --- | --- |
 | Curtis & Dana film | YouTube player | Plays from the site itself |
 | Film card | "Watch the film" | "Watch the film · 7:50" |
@@ -91,8 +92,8 @@ Georgia (then Times New Roman).
 ## Checklist
 
 "Compared" means the original's exact files and this project were run side by side and measured by
-script in Chrome. As a check on the script itself, the version now on tuttimotion.com was measured the
-same way, and it reported thousands of differences.
+script in Chrome. As a check on the script itself, the earlier migration was measured the same way, and
+it reported thousands of differences.
 
 ### Content
 - [x] Every heading, paragraph, label, button and link matches the original
@@ -111,7 +112,8 @@ same way, and it reported thousands of differences.
 - [x] Layout: every element compared at 30 widths from 320px to 2560px, including both sides of each
       breakpoint. No element moved
 - [x] Colours, type, spacing, borders and shadows: every computed style compared. None differ, apart
-      from the invisible image dimensions listed below. The stylesheet is the original file, unchanged
+      from the invisible image dimensions listed below. The stylesheet is the original file, apart from
+      the film size rule added after this comparison (see "Differences from the original")
 - [x] The open menu, open film dialog and error message, and every control's hover, focus and pressed
       styles
 - [x] Full-page screenshots at phone, tablet and desktop size, compared pixel by pixel. Only the two
@@ -135,34 +137,37 @@ same way, and it reported thousands of differences.
 - [x] Chrome, Firefox, and WebKit (Safari's engine) on a Mac. All three play the film
 - [x] Accessibility check (axe) gives the same result as the original
 - [x] ZIP unpacks and builds on its own
+- [x] On the live site: every film file is identical to the one in this project, and the page files,
+      film, orchestra video, mobile menu, forward from `www` and unknown addresses all work
+- [x] The whole film fits at 16 screen sizes from 320 x 568 to 1920 x 1080, including phones held
+      sideways
 
 ## Not tested
 
-- **On Vercel.** Nothing was published, as asked. To stand in for it, the film was tested on a server
-  that labels its files wrongly, and it still played.
+- **Firefox and Safari on the live site.** Both engines played the film on a Mac before publishing, but
+  the live site was only checked in a browser that uses Chrome's engine.
 - **Real phones and tablets.** Their layouts were checked at phone and tablet widths on a Mac.
 - **Sending the message from an email app.** The prepared message was checked, but not sent.
 
 ## Differences from the original
 
-None of these changes how the page looks.
+Only the first of these changes how the page looks, and only on short screens.
 
+- The film shrinks to fit short screens, such as a phone held sideways or a small laptop window. In the
+  original it is taller than the screen there, and visitors have to scroll to see all of it.
 - The logo and About photo are delivered at sensible sizes. The page's images total 422 KB instead of
   678 KB.
 - The film still is stored here instead of loading from YouTube.
 - Images state their dimensions, so the page doesn't shift while they load.
 - Unknown addresses return "not found" to search engines. The original reported success for every
   address, including ones that never existed.
-- The page has a canonical link and link-preview tags, the same ones tuttimotion.com has now, so shared
-  links show the title and the film still.
+- The page has a canonical link and link-preview tags, so shared links show the title and the film
+  still.
 
 ## Carried over unchanged
 
 These are in the original too. They were left alone because this is a migration.
 
-- On a phone held sideways, the film is taller than the screen and visitors have to scroll inside the
-  dialog to see all of it, or use full screen. The version now on tuttimotion.com shrinks its player to
-  fit instead.
 - In Safari, the red buttons fade in for a fifth of a second as the page loads.
 - The accessibility check finds one issue, in three places: the spoken labels on the two logo links and
   the film card don't contain the words shown on screen, which can confuse voice control.
@@ -170,8 +175,8 @@ These are in the original too. They were left alone because this is a migration.
 ## Missing originals
 
 - **The full-size Curtis & Dana film.** The original site only has it at 910 x 512. YouTube has it in
-  up to 1080p, so the player now on tuttimotion.com can look sharper than this one, mostly on large
-  screens and in full screen.
+  up to 1080p, so the YouTube player in the earlier migration could look sharper than this one, mostly
+  on large screens and in full screen.
 - **Larger masters** of the film still (1280 x 720) and the orchestra clip (1230 x 720). Only needed if
   you want them sharper or bigger.
 

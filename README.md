@@ -34,31 +34,33 @@ replace Astro with a version two major releases older.
 
 tuttimotion.com is built from the GitHub repository
 [alihamzamov/Tutti-Motion](https://github.com/alihamzamov/Tutti-Motion), which is connected to the
-Vercel project `tutti-motion-website`. **Anything pushed to the `main` branch goes live by itself**, so
-use another branch first:
+Vercel project `tutti-motion-website`. This folder is a copy of that repository. **Anything pushed to
+the `main` branch goes live by itself**, usually within a minute, so use another branch first:
 
-1. In your copy of the repository, start a branch:
+1. In this folder, start a branch with any short name you like:
 
 ```bash
-git switch -c updated-site
+git switch -c my-change
 ```
 
-2. The first time, replace everything in that copy with the contents of this folder, except
-   `node_modules` and `dist`. Leave its hidden `.git` folder where it is. After that, just make your
-   changes there.
-3. Save and push it:
+2. Make your changes, then save and push them:
 
 ```bash
-git add -A && git commit -m "Update the site"
+git add -A && git commit -m "Describe the change"
 ```
 
 ```bash
-git push -u origin updated-site
+git push -u origin my-change
 ```
 
-4. In Vercel, open the project's **Deployments** and visit the preview of that branch. tuttimotion.com
-   has not changed yet.
-5. When you are happy with it, merge the branch into `main` on GitHub. That publishes it.
+3. In Vercel, open the project's **Deployments** and visit the preview of that branch. It asks you to
+   sign in to Vercel. tuttimotion.com has not changed yet.
+4. When you are happy with it, merge the branch into `main` on GitHub. That publishes it.
+5. Bring this folder up to date before the next change:
+
+```bash
+git switch main && git pull
+```
 
 ### Or start a new Vercel project
 
