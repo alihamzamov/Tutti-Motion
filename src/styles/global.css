@@ -81,8 +81,11 @@ h3{font-size:1.28rem;font-weight:500;letter-spacing:-.025em;line-height:1.25}
 .detail-grid article+article{border-left:1px solid var(--line);padding-left:28px}
 .detail-grid p,.process-grid p{font-size:1rem;color:var(--muted);margin-top:10px;line-height:1.6}
 .founder-layout{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:center;gap:7%}
+.founder-layout+.founder-layout{border-top:1px solid var(--line);margin-top:66px;padding-top:46px}
 .about-portrait{position:relative;padding:22px 5% 25px 3%;isolation:isolate}
 .about-portrait:before{content:"";position:absolute;inset:6% 7% 7% 13%;background:var(--red);transform:rotate(3deg);z-index:-1}
+/* Ali's photo is taller, so smaller percentages show the same amount of red as behind Raymond's. */
+.founder-layout+.founder-layout .about-portrait:before{top:3.4%;bottom:4%}
 .portrait-print{position:relative;margin:auto;max-width:440px;transform:rotate(-2deg);background:var(--print);border:1px solid var(--line);box-shadow:0 8px 18px #3b281f25;padding:10px 10px 0}
 .portrait-print:before{top:-10px;left:calc(50% - 34px);transform:rotate(4deg)}
 .portrait-print img{width:100%;height:auto}
@@ -172,6 +175,7 @@ body:has(#film-dialog[open]){overflow:hidden}
   .detail-grid article,.process-grid li{padding-right:16px}
   .detail-grid article+article,.process-grid li+li{padding-left:16px}
   .founder-layout{grid-template-columns:1fr;gap:35px}
+  .founder-layout+.founder-layout{margin-top:35px;padding-top:35px}
   .about-portrait{max-width:380px;width:100%;margin:auto;padding:12px 6% 13px}
   .orchestra-feature{grid-template-columns:1fr;gap:22px;margin-top:35px;padding-top:35px}
   .orchestra-intro{grid-row:1}
